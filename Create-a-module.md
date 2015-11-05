@@ -58,6 +58,8 @@ namespace IRMGARD.Models
 ### UI
 As a second step it is incidental to create a UI for the module. Within the Android application simply create a Layout file and add everything you need. Please condider that your fragment will not have the full screen to display its lesson and make sure your UI meets the [[Design Guidelines]].
 
+In most cases, your module should provide a "Check" button where the user can check his results. Please include one in your layout and make sure it calls the `CheckSolution()` method that you will implement in the next step.
+
 ### Fragment
 Every lesson fragment needs to inherit from the abstact `LessonFragment<T>` class. `T` needs to be the model that has been created for the module in first step. It is also absolutely mandatory to overwrite the `InitIteration()` and `CheckSolution()` methods.
 

@@ -1,3 +1,4 @@
 Welcome to the IRMGARD wiki!
 
-[[Levels]]
+* [[Levels]]
+* [[Contribution]]

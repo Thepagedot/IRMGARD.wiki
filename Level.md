@@ -3,13 +3,13 @@ The procress of learning how to read and write is seperated into different level
 For further information take a look at the [[Level structure overview]].
 
 ## Level Types
-- [[HearMe]]
-- [[FourPictures]]
-- [[LetterDrop]]
-- [[FindMissingLetter]]
-- [[PickSyllable]]
-- [[BuildSyllables]]
-- [[HearTheLetter]]
-- [[HearMeAbc]]
-- [[AbcRank]]
+- [[Hear Me]]
+- [[Four Pictures]]
+- [[Letter Drop]]
+- [[Find Missing Letter]]
+- [[Pick Syllable]]
+- [[Build Syllables]]
+- [[Hear The Letter]]
+- [[Hear Me Abc]]
+- [[Abc Rank]]
 - [[Memory]]

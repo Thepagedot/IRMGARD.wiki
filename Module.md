@@ -1,0 +1,1 @@
+A module can be seen as a kind of Sub-[[Level]] and contains a set of [[Lesson]]s that has to be completed successfully to pass a module.

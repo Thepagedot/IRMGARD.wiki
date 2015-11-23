@@ -67,6 +67,9 @@ The `InitIteration()` method is called every time, an [[Iteration]] for this mod
 
 As the name of the `CheckSolution()` method suggests it is responsible for checking whether the user inputs were wrong or right. The user will be able to click a "Check" button when he is done with the lesson to check his results. In this case the `CheckSolution()` method will be called to give him an appropriate feedback. When the result is calculated please call the inherited `FinishIteration(bool)` method to tell the system if the user has solved the lesson correctly or not.
 
+#### Events
+The communication between the fragment and the Activity that displays it is based on events. A [[LessonFragment]] offers a range of Events that the Activity can subscribe. Most of them are automatically fired by the `LessonFragment<T>` base class. One event that you have to fire by yourself is `UserInteracted`. You **absolutely** need to fire it as soon as the user makes his first "turn" on your UI. This enables the check button which lets the user checks his answers.
+
 An implemented Fragment could have a structure like this ([[Find Missing Letter]] example):
 ```c#
 namespace IRMGARD
@@ -95,11 +98,14 @@ namespace IRMGARD
             // ...
 
             // Generate options
-			// ...          
-
-            btnCheck.Enabled = false;
+            // ...
         }
-       
+
+        private void Anything_ClickOrTouch(object sender, EventArgs e)
+        {
+            // Notify the Activity that the user has began interacting
+            FireUserInteracted();
+        }       
 
         protected override void CheckSolution()
         {
@@ -108,8 +114,7 @@ namespace IRMGARD
 			// Check if user inputs have been correct
 			// ...
            
-            FinishIteration(isCorrect);
-           
+            FinishIteration(isCorrect);           
         }
     }
 }

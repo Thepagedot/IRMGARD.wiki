@@ -1,9 +1,10 @@
-# A few notes on using Assets in IRMGARD
-With the introduction of Expansion Files, the Assets used in IRMGARD need to be relocated and accessed differently within the application.
+# Using Assets in IRMGARD
+With the introduction of expansion files, the Assets used in IRMGARD need to be relocated and accessed differently within the application.
 
-* [Assets location](#assets-location)
-* [Accessing Assets](#accessing-assets)
-* [Generate Expansion Files](#generate-expansion-files)
+ * [Assets location](#assets-location)
+ * [Accessing Assets](#accessing-assets)
+ * [Generate Expansion Files](#generate-expansion-files)
+ * [Test Expansion Files](#test-expansion-files)
 
 
 ## Assets location
@@ -39,11 +40,23 @@ For `Debug` builds this value should be `false` for testing during development.
 To test access to media files within expansion files this value can be set to `true` for `Debug` builds also.
 
 ### Property `<ZipAssets>`
-The constant `Env.UseOBB` is required to switch between Expansion Files (OBBs) and APK within the app.
+The constant `Env.UseOBB` is required to switch between expansion files (Opaque Binary Blobs - OBBs) and APK within the app.
 
 The actual generation of the two expansion files is controlled via the flag `<ZipAssets>` in the first `PropertyGroup` of the build file `IRMGARD.csproj`.
  * The setting `<ZipAssets>1</ZipAssets>` generates the two expansion files `main.XXX.com.thepagedot.irmgard.obb` and `patch.XXX.com.thepagedot.irmgard.obb` into folder `IRMGARD/IRMGARD`.
    The version numbers (XXX) for the OBB files are read from the metadata properties `obbMainVersionCode` and `obbPatchVersionCode` of the application from the configuration file `AndroidManifest.xml`.
    In the generated APK the folder `assets` within the APK is left empty.
-   Both expansion files are zipped __un__compressed (`ZipLevel="0"`), because the `Android.Media.MediaPlayer` can not access compressed files inside the zip.
+   Both expansion files are zipped __uncompressed__ (`ZipLevel="0"`), because the `Android.Media.MediaPlayer` can not access compressed files inside the zip.
  * `<ZipAssets>0</ZipAssets>` prevents the generation of the expansion files and puts the assets from the project folders `MainAssets` and `Assets` together into the destination folder `assets` of the APK.
+
+## Test Expansion Files
+This applies only to non-rooted devices (only tested this on real devices / not on emulators)
+ * OBB files are located in `[shared-storage]/Android/obb/[package-name]`
+   * `[shared-storage]`: available from `Environment.ExternalStorageDirectory` (e.g. `/storage/emulated/0` or `/storage/sdcard0`)
+   * `[package-name]`: com.thepagedot.irmgard
+ * Make sure the IRMGARD specific directory for example `adb shell "ls -l /storage/emulated/0/Android/obb/com.thepagedot.irmgard"` exists
+ * Create directory if not exists: `adb shell "mkdir /storage/emulated/0/Android/obb/com.thepagedot.irmgard"`
+ * After generating both OBB files via a `Debug` Build (`Env.UseOBB=true` / `ZipAssets` set to `1`) you have to push both files to the device
+   * `adb -d push -p [Project-Dir]\IRMGARD\IRMGARD\main.11.com.thepagedot.irmgard.obb /storage/emulated/0/Android/obb/com.thepagedot.irmgard`
+   * `adb -d push -p [Project-Dir]\IRMGARD\IRMGARD\patch.11.com.thepagedot.irmgard.obb /storage/emulated/0/Android/obb/com.thepagedot.irmgard`
+ * _Note:_ Uninstalling the app automatically removes the IRMGARD specific `obb/com.thepagedot.irmgard` directory!
